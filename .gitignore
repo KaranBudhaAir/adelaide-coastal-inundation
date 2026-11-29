@@ -1,0 +1,18 @@
+# Large or generated data stays out of Git
+01_Data/raw/
+01_Data/processed/
+02_Processing/scratch/
+*.las
+*.laz
+*.tif
+*.tiff
+*.gdb/
+*.lock
+*.zip
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# ArcGIS Pro autosave and temp files
+*.aprx.bak
+*.tmp
