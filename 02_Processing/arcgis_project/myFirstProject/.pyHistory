@@ -1,5 +1,0 @@
-﻿exec(open)
-exec(open("C:\GIS\setup_project.py", encoding="utf-8)").read())
-import arcpy
-print(arcpy.GetInstallInfo()["Version"])
-import arcpy print(arcpy.GetInstallInfo()["Version"]) print(arcpy.ProductInfo()) print(arcpy.CheckExtension("3D")) print(arcpy.CheckExtension("Spatial"))

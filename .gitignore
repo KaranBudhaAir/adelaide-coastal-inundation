@@ -16,3 +16,14 @@ __pycache__/
 # ArcGIS Pro autosave and temp files
 *.aprx.bak
 *.tmp
+
+# ArcGIS Pro generated files, at any depth
+**/.backups/
+**/GpMessages/
+**/ImportLog/
+**/Index/
+**/RasterFunctionTemplates/
+**/.pyHistory
+**/.ipynb_checkpoints/
+*.aprx.bak
+*.tmp
