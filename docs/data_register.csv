@@ -1,1 +1,4 @@
-dataset,source,url,date_downloaded,data_date_or_year,crs,format,licence,notes
+
+
+AdelaideMetro2018 lidar point cloud (tiles e269n6137, e269n6138, e270n6137, e270n6138),ELVIS - SA Government via Geoscience Australia,https://elevation.fsdf.org.au,2026-12-01,2018,to confirm,laz,CC BY (attribution required),West Lakes shore block;
+ heights in AHD; confirm CRS and survey details from metadata
