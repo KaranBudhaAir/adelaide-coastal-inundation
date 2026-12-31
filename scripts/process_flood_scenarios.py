@@ -12,10 +12,32 @@ Project: Adelaide Coastal Inundation & Change Mapping
 
 import arcpy
 
+def clear_old_layers():
+    """Removes any existing map layers that this script is about to recreate,
+    so overwriting them doesn't leave broken/orphaned layers in the Contents pane."""
+    aprx = arcpy.mp.ArcGISProject("CURRENT")
+    active_map = aprx.activeMap
+    if not active_map:
+        return
+
+    names_to_clear = ["Buildings_Affected_All", "Roads_Affected_All"]
+    for threshold, name_label in SCENARIOS:
+        names_to_clear.extend([
+            f"Flood_{name_label}",
+            f"Flood_{name_label}_Polygon",
+            f"Flood_{name_label}_Extent",
+            f"Buildings_Affected_{name_label}",
+            f"Roads_Affected_{name_label}",
+        ])
+
+    for lyr in list(active_map.listLayers()):
+        if lyr.name in names_to_clear:
+            active_map.removeLayer(lyr)
+
 # -----------------------------------------------------------------
 # Configuration - adjust these if reusing this script on new data
 # -----------------------------------------------------------------
-WORKSPACE = r"C:\GIS\CoastalInundation\02_Processing\arcgis_project\arcgis_project.gdb"
+WORKSPACE = arcpy.GetParameterAsText(0)
 DEM_NAME = "DEM_1m"
 BUILDINGS_LAYER = "Buildings_Polygon"
 ROADS_LAYER = "Roads_GDA94"
@@ -60,7 +82,7 @@ def process_scenario(threshold, name_label):
 
     b_count = arcpy.management.GetCount(buildings_out)
     r_count = arcpy.management.GetCount(roads_out)
-    print(f"Scenario {name_label}: {b_count} buildings affected, {r_count} roads affected")
+    arcpy.AddMessage(f"Scenario {name_label}: {b_count} buildings affected, {r_count} roads affected")
 
     return buildings_out, roads_out
 
@@ -79,7 +101,7 @@ def main():
 
     arcpy.management.Merge(buildings_outputs, "Buildings_Affected_All")
     arcpy.management.Merge(roads_outputs, "Roads_Affected_All")
-    print("Done. Combined results: Buildings_Affected_All, Roads_Affected_All")
+    arcpy.AddMessage("Done. Combined results: Buildings_Affected_All, Roads_Affected_All")
 
 
 if __name__ == "__main__":
